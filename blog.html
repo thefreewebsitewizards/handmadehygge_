@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog | Handmade Hygge</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600;700&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/feather-icons"></script>
+    <link href="https://unpkg.com/aos@2.3.1/dist/aos.css" rel="stylesheet">
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <link rel="stylesheet" href="css/styles.css">
+</head>
+<body class="min-h-screen flex flex-col">
+    <!-- Navigation -->
+    <nav class="bg-white shadow-sm sticky top-0 z-50">
+        <div class="container mx-auto px-4 py-4 flex justify-between items-center">
+            <a href="index.html" class="text-2xl font-serif font-bold text-gray-800">Handmade Hygge</a>
+            <div class="hidden md:flex space-x-8">
+                <a href="index.html" class="nav-link text-gray-700 hover:text-amber-600 transition">Home</a>
+                <a href="shop.html" class="nav-link text-gray-700 hover:text-amber-600 transition">Shop</a>
+                <a href="blog.html" class="nav-link text-amber-600 font-semibold transition">Blog</a>
+                <a href="about.html" class="nav-link text-gray-700 hover:text-amber-600 transition">About</a>
+                <a href="contact.html" class="nav-link text-gray-700 hover:text-amber-600 transition">Contact</a>
+            </div>
+            <div class="flex items-center space-x-4">
+                <a href="#" onclick="toggleSearchModal()" class="text-gray-700 hover:text-amber-600"><i data-feather="search"></i></a>
+                <a href="#" onclick="toggleLoginModal()" class="text-gray-700 hover:text-amber-600"><i data-feather="user"></i></a>
+                <a href="#" onclick="showCartModal()" class="text-gray-700 hover:text-amber-600 relative">
+                    <i data-feather="shopping-bag"></i>
+                    <span id="cart-count" class="absolute -top-2 -right-2 bg-amber-600 text-white text-xs rounded-full h-5 w-5 flex items-center justify-center">0</span>
+                </a>
+
+                <button id="mobile-menu-button" class="md:hidden text-gray-700">
+                    <i data-feather="menu"></i>
+                </button>
+            </div>
+        </div>
+        <!-- Mobile Menu -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+            <div class="px-4 py-2 space-y-2">
+                <a href="index.html" class="block py-2 text-gray-700 hover:text-amber-600 transition">Home</a>
+                <a href="shop.html" class="block py-2 text-gray-700 hover:text-amber-600 transition">Shop</a>
+                <a href="blog.html" class="block py-2 text-amber-600 font-semibold transition">Blog</a>
+                <a href="about.html" class="block py-2 text-gray-700 hover:text-amber-600 transition">About</a>
+                <a href="contact.html" class="block py-2 text-gray-700 hover:text-amber-600 transition">Contact</a>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Blog Header -->
+    <section class="bg-amber-50 py-12">
+        <div class="container mx-auto px-4 text-center">
+            <h1 class="text-4xl font-serif font-bold mb-4">The Hygge Journal</h1>
+            <p class="text-gray-600 max-w-2xl mx-auto mb-8">Crafting inspiration, tutorials, and cozy living tips from the Handmade Hygge studio.</p>
+            
+            <!-- Search Bar -->
+            <div class="max-w-md mx-auto">
+                <div class="relative">
+                    <input type="text" id="mainBlogSearch" placeholder="Search blog posts and products..." class="w-full px-4 py-3 pr-12 border border-gray-300 rounded-lg focus:outline-none focus:border-amber-600 focus:ring-2 focus:ring-amber-200 shadow-sm">
+                    <button onclick="performSearch()" class="absolute right-3 top-3 text-gray-400 hover:text-amber-600 transition">
+                        <i data-feather="search" class="w-6 h-6"></i>
+                    </button>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- Blog Content -->
+    <section class="py-12">
+        <div class="container mx-auto px-4">
+            <div class="flex flex-col lg:flex-row gap-8">
+                <!-- Main Content -->
+                <main class="lg:w-2/3">
+                    <!-- Featured Post -->
+                    <article class="blog-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300 mb-10" data-aos="fade-up">
+                        <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid0xTsKNVPvhcnndQXHX4bZ5jnQZbmhK3fsxfTkGnimxAPPUXProUQ4jNgbBZfNZfHnl&id=100037757796335" target="_blank">
+                            <img src="assets/herbal-dyed-silk-adirondack-chair.JPG" alt="Herbal Dyed Silk DK Weight Yarn Pack in Adirondack Chair" class="w-full h-64 object-contain">
+                            <div class="p-6">
+                                <div class="flex items-center text-sm text-gray-500 mb-3">
+                                    <span>December 22, 2022</span>
+                                    <span class="mx-2">•</span>
+                                    <span>3 min read</span>
+                                </div>
+                                <h2 class="font-serif text-2xl font-semibold mb-3">Herbal Dyed Silk DK Weight Yarn Pack in Adirondack Chair</h2>
+                                <p class="text-gray-600 mb-4">I finished this ear warmer with the yarn from @darngoodyarn a couple of weeks ago. Once I get caught up on orders I'm planning to make either a matching cowl or scarf! Should I write up the pattern for this ear warmer too?</p>
+                                <div class="flex items-center">
+                                    <img src="assets/logo.JPG" alt="Handmade Hygge" class="w-8 h-8 rounded-full mr-2 object-contain">
+                                    <span class="text-sm text-gray-600">Handmade Hygge</span>
+                                </div>
+                            </div>
+                        </a>
+                    </article>
+                    
+                    <!-- Blog Grid -->
+                    <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
+                        <!-- Post 1 -->
+                        <article class="blog-post blog-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="100">
+                            <a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kr9fP1Y6A2PjDSXo1Uhc1tG6tcLXi6wpZr8NLX365iDdZBTYXHwHEzAwaHwSzs2Jl&id=100037757796335" target="_blank">
+                                <img src="assets/sports.JPG" alt="Sport Weight Linen" class="w-full h-48 object-contain">
+                                <div class="p-6">
+                                    <div class="flex items-center text-xs text-gray-500 mb-2">
+                                        <span>October 4, 2022</span>
+                                        <span class="mx-2">•</span>
+                                        <span>3 min read</span>
+                                    </div>
+                                    <h3 class="font-serif text-lg font-semibold mb-2 hover:text-blue-600 transition-colors">Sport Weight Linen</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Swipe to see what this project turned into! I used this sport weight linen from @darngoodyarn to make a plant mat!</p>
+                                    <div class="flex items-center">
+                                        <img src="assets/logo.JPG" alt="Handmade Hygge" class="w-6 h-6 rounded-full mr-2 object-contain">
+                                        <span class="text-xs text-gray-600">Handmade Hygge</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                        
+                        <!-- Post 2 -->
+                        <article class="blog-post blog-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="200">
+                            <a href="https://www.facebook.com/photo/?fbid=804276124174307&set=a.746908319911088" target="_blank">
+                                <img src="assets/rug.JPG" alt="Chiffon Ribbon Yarn" class="w-full h-48 object-contain">
+                                <div class="p-6">
+                                    <div class="flex items-center text-xs text-gray-500 mb-2">
+                                        <span>September 24, 2022</span>
+                                        <span class="mx-2">•</span>
+                                        <span>4 min read</span>
+                                    </div>
+                                    <h3 class="font-serif text-lg font-semibold mb-2 hover:text-blue-600 transition-colors">Chiffon Ribbon Yarn</h3>
+                                    <p class="text-gray-600 text-sm mb-3">It's Finished Object Friday and I recently finished this rug with some of the fall yarn that @darngoodyarn sent me! This is their Chiffon Ribbon yarn and it made a nice rug. I hadn't used this kind of yarn before, so it took some getting used to, but it worked up quickly and easily. Have you ever used ribbon yarn before?</p>
+                                    <div class="flex items-center">
+                                        <img src="logo.JPG" alt="Handmade Hygge" class="w-6 h-6 rounded-full mr-2 object-contain">
+                                        <span class="text-xs text-gray-600">Handmade Hygge</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                        
+                        <!-- Post 3 -->
+                        <article class="blog-post blog-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="300">
+                            <a href="https://www.facebook.com/photo/?fbid=1238326659996066&set=a.603084066853665" target="_blank">
+                                <img src="assets/snug.JPG" alt="Snuggabear Beanie" class="w-full h-48 object-contain">
+                                <div class="p-6">
+                                    <div class="flex items-center text-xs text-gray-500 mb-2">
+                                        <span>November 8, 2021</span>
+                                        <span class="mx-2">•</span>
+                                        <span>2 min read</span>
+                                    </div>
+                                    <h3 class="font-serif text-lg font-semibold mb-2 hover-effect">Snuggabear Beanie</h3>
+                                    <p class="text-gray-600 text-sm mb-3">There are less than 24 hours left to preorder a Snuggabear Beanie!! And today is the last day of the Handmade Artisan Market over on the @oursistetsmarket account, so head over there to see what all of our amazing artisan vendors have to offer!</p>
+                                    <div class="flex items-center">
+                                        <img src="logo.JPG" alt="Handmade Hygge" class="w-6 h-6 rounded-full mr-2 object-contain">
+                                        <span class="text-xs text-gray-600">Handmade Hygge</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                        
+                        <!-- Post 4 -->
+                        <article class="blog-post blog-card bg-white rounded-lg overflow-hidden shadow-md transition duration-300" data-aos="fade-up" data-aos-delay="400">
+                            <a href="https://www.facebook.com/photo/?fbid=1155398001622266&set=a.938936973268371" target="_blank">
+                                <img src="assets/ear.JPG" alt="Crocheted earrings" class="w-full h-48 object-contain">
+                                <div class="p-6">
+                                    <div class="flex items-center text-xs text-gray-500 mb-2">
+                                        <span>July 6, 2021</span>
+                                        <span class="mx-2">•</span>
+                                        <span>2 min read</span>
+                                    </div>
+                                    <h3 class="font-serif text-lg font-semibold mb-2 hover-effect">Crocheted earrings</h3>
+                                    <p class="text-gray-600 text-sm mb-3">Crocheted earrings!! I just made these for a custom order and they turned out so good! What do you think, should I order more hoops and add them to the shop?</p>
+                                    <div class="flex items-center">
+                                        <img src="logo.JPG" alt="Handmade Hygge" class="w-6 h-6 rounded-full mr-2 object-contain">
+                                        <span class="text-xs text-gray-600">Handmade Hygge</span>
+                                    </div>
+                                </div>
+                            </a>
+                        </article>
+                    </div>
+                    
+
+                </main>
+                
+                <!-- Sidebar -->
+                <aside class="lg:w-1/3">
+
+                    
+                    <!-- Recent Posts -->
+                    <div class="bg-white rounded-lg shadow-md p-6 mb-8" data-aos="fade-up" data-aos-delay="200">
+                        <h3 class="font-serif text-xl font-semibold mb-4">Recent Posts</h3>
+                        <div class="space-y-4">
+                            <div class="flex space-x-3">
+                                <img src="assets/sports.JPG" alt="Sport Weight Linen" class="w-16 h-16 object-contain rounded">
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1"><a href="https://www.facebook.com/permalink.php?story_fbid=pfbid02kr9fP1Y6A2PjDSXo1Uhc1tG6tcLXi6wpZr8NLX365iDdZBTYXHwHEzAwaHwSzs2Jl&id=100037757796335" target="_blank" class="hover:text-amber-600">Sport Weight Linen</a></h4>
+                                    <p class="text-xs text-gray-500">October 4, 2022</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <img src="assets/rug.JPG" alt="Chiffon Ribbon Yarn" class="w-16 h-16 object-contain rounded">
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1"><a href="https://www.facebook.com/photo/?fbid=804276124174307&set=a.746908319911088" target="_blank" class="hover:text-amber-600">Chiffon Ribbon Yarn</a></h4>
+                                    <p class="text-xs text-gray-500">September 24, 2022</p>
+                                </div>
+                            </div>
+                            <div class="flex space-x-3">
+                                <img src="assets/snug.JPG" alt="Snuggabear Beanie" class="w-16 h-16 object-contain rounded">
+                                <div>
+                                    <h4 class="font-medium text-sm mb-1"><a href="https://www.facebook.com/photo/?fbid=1238326659996066&set=a.603084066853665" target="_blank" class="hover:text-amber-600">Snuggabear Beanie</a></h4>
+                                    <p class="text-xs text-gray-500">November 8, 2021</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <!-- Newsletter -->
+                    <div class="bg-amber-50 rounded-lg p-6" data-aos="fade-up" data-aos-delay="300">
+                        <h3 class="font-serif text-xl font-semibold mb-3">Stay Connected</h3>
+                        <p class="text-gray-600 text-sm mb-4">Get the latest tutorials, patterns, and hygge inspiration delivered to your inbox.</p>
+                        <form class="newsletter-form space-y-3">
+                            <input type="email" id="newsletterEmail" placeholder="Your email address" class="w-full px-4 py-2 border border-gray-300 rounded-md focus:outline-none focus:border-amber-600" required>
+                            <button type="submit" class="w-full bg-amber-600 hover:bg-amber-700 text-white py-2 rounded-md transition duration-300">Subscribe</button>
+                        </form>
+                    </div>
+                </aside>
+            </div>
+        </div>
+    </section>
+    
+    <!-- Footer -->
+    <footer class="bg-white border-t border-gray-200 mt-auto">
+        <div class="container mx-auto px-4 py-12">
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-8">
+                <div>
+                    <h3 class="font-serif font-bold text-lg mb-4">Handmade Hygge</h3>
+                    <p class="text-gray-600 text-sm">Creating cozy, handmade crafts that bring warmth and comfort to your everyday life.</p>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold mb-4">Shop</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">All Products</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Patterns</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Yarn</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Accessories</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Gift Cards</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold mb-4">Help</h4>
+                    <ul class="space-y-2">
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">FAQs</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Shipping Policy</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Returns & Exchanges</a></li>
+                        <li><a href="#" class="text-gray-600 hover:text-amber-600 text-sm">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div>
+                    <h4 class="font-serif font-semibold mb-4">Connect</h4>
+                    <div class="flex space-x-4 mb-4">
+                        <a href="https://www.instagram.com/sarahs_crochet_crafts?igsh=eThwdWR4NG9jdDU0&utm_source=qr" target="_blank" class="text-gray-600 hover:text-amber-600" title="Instagram"><i data-feather="instagram"></i></a>
+                        <a href="https://www.facebook.com/share/1LmK2MBsmF/?mibextid=wwXIfr" target="_blank" class="text-gray-600 hover:text-amber-600" title="Facebook Page"><i data-feather="facebook"></i></a>
+                        <a href="https://pin.it/4X9m6NrCV" target="_blank" class="text-gray-600 hover:text-amber-600" title="Pinterest"><i data-feather="pinterest"></i></a>
+                        <a href="https://www.threads.com/@sarahs_crochet_crafts?igshid=NTc4MTIwNjQ2YQ==" target="_blank" class="text-gray-600 hover:text-amber-600" title="Threads"><i data-feather="message-circle"></i></a>
+                        <a href="https://bsky.app/profile/sarahscrochetcraft.bsky.social" target="_blank" class="text-gray-600 hover:text-amber-600" title="Bluesky"><i data-feather="cloud"></i></a>
+                        <a href="mailto:sarahscrochetcrafts@gmail.com" class="text-gray-600 hover:text-amber-600" title="Email"><i data-feather="mail"></i></a>
+                    </div>
+                    <div class="space-y-1">
+                        <p class="text-sm text-gray-600">sarahscrochetcrafts@gmail.com</p>
+                        <a href="https://www.facebook.com/share/g/19CJKZss4m/?mibextid=wwXIfr" target="_blank" class="text-sm text-amber-600 hover:text-amber-700">Join our Facebook Group</a>
+                    </div>
+                </div>
+            </div>
+            <div class="border-t border-gray-200 mt-12 pt-8 text-center text-sm text-gray-500">
+                <p>&copy; 2023 Handmade Hygge. All rights reserved.</p>
+                <p class="mt-2">Built by <a href="https://thefreewebsitewizards.com/?fbclid=PAZXh0bgNhZW0CMTEAAad0Jm-GNlXnPPJ1LVG1DBVBoUGdRHC5m3FFwUqGHjUfujAnDPDhsINN8mAv1A_aem_owWh2qpkEErFPYCqV9cPEg" target="_blank" class="text-amber-600 hover:text-amber-700">The Free Website Wizards</a></p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Login Modal -->
+    <div id="loginModal" class="fixed inset-0 bg-black bg-opacity-50 hidden z-50 flex items-center justify-center">
+        <div class="bg-white rounded-lg shadow-xl max-w-md w-full mx-4 p-6">
+            <div class="flex justify-between items-center mb-6">
+                <h2 class="text-2xl font-serif font-semibold text-gray-800">Join Our Hygge Community</h2>
+                <button onclick="toggleLoginModal()" class="text-gray-400 hover:text-gray-600">
+                    <i data-feather="x"></i>
+                </button>
+            </div>
+            
+            <!-- Login/Signup Toggle -->
+            <div class="flex mb-6 bg-gray-100 rounded-lg p-1">
+                <button id="loginTab" onclick="showLogin()" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition bg-white text-gray-900 shadow-sm">Login</button>
+                <button id="signupTab" onclick="showSignup()" class="flex-1 py-2 px-4 rounded-md text-sm font-medium transition text-gray-500 hover:text-gray-700">Sign Up</button>
+            </div>
+            
+            <!-- Login Form -->
+            <div id="loginForm">
+                <form class="space-y-4">
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password *</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Enter your password">
+                    </div>
+                    <div class="flex items-center justify-between">
+                        <label class="flex items-center">
+                            <input type="checkbox" class="rounded border-gray-300 text-amber-600 focus:ring-amber-500">
+                            <span class="ml-2 text-sm text-gray-600">Remember me</span>
+                        </label>
+                        <a href="#" class="text-sm text-amber-600 hover:text-amber-700">Forgot password?</a>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-600 text-white py-2 px-4 rounded-md hover:bg-amber-700 transition font-medium">Sign In</button>
+                </form>
+            </div>
+            
+            <!-- Signup Form -->
+            <div id="signupForm" class="hidden">
+                <form class="space-y-4">
+                    <div class="grid grid-cols-2 gap-4">
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">First Name *</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="First name">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-medium text-gray-700 mb-1">Last Name *</label>
+                            <input type="text" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Last name">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Email *</label>
+                        <input type="email" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Enter your email">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Password *</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Create a password">
+                    </div>
+                    <div>
+                        <label class="block text-sm font-medium text-gray-700 mb-1">Confirm Password *</label>
+                        <input type="password" required class="w-full px-3 py-2 border border-gray-300 rounded-md focus:outline-none focus:ring-2 focus:ring-amber-500 focus:border-transparent" placeholder="Confirm your password">
+                    </div>
+                    <div class="flex items-center">
+                        <input type="checkbox" required class="rounded border-gray-300 text-amber-600 focus:ring-amber-500">
+                        <span class="ml-2 text-sm text-gray-600">I agree to the <a href="#" class="text-amber-600 hover:text-amber-700">Terms & Conditions</a> *</span>
+                    </div>
+                    <button type="submit" class="w-full bg-amber-600 text-white py-2 px-4 rounded-md hover:bg-amber-700 transition font-medium">Create Account</button>
+                </form>
+            </div>
+            
+            <!-- Social Login -->
+            <div class="mt-6">
+                <div class="relative">
+                    <div class="absolute inset-0 flex items-center">
+                        <div class="w-full border-t border-gray-300"></div>
+                    </div>
+                    <div class="relative flex justify-center text-sm">
+                        <span class="px-2 bg-white text-gray-500">Or continue with</span>
+                    </div>
+                </div>
+                <div class="mt-4 grid grid-cols-2 gap-3">
+                    <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                        <svg class="w-5 h-5" viewBox="0 0 24 24">
+                            <path fill="currentColor" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/>
+                            <path fill="currentColor" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/>
+                            <path fill="currentColor" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/>
+                            <path fill="currentColor" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/>
+                        </svg>
+                        <span class="ml-2">Google</span>
+                    </button>
+                    <button class="w-full inline-flex justify-center py-2 px-4 border border-gray-300 rounded-md shadow-sm bg-white text-sm font-medium text-gray-500 hover:bg-gray-50">
+                        <svg class="w-5 h-5" fill="currentColor" viewBox="0 0 24 24">
+                            <path d="M24 12.073c0-6.627-5.373-12-12-12s-12 5.373-12 12c0 5.99 4.388 10.954 10.125 11.854v-8.385H7.078v-3.47h3.047V9.43c0-3.007 1.792-4.669 4.533-4.669 1.312 0 2.686.235 2.686.235v2.953H15.83c-1.491 0-1.956.925-1.956 1.874v2.25h3.328l-.532 3.47h-2.796v8.385C19.612 23.027 24 18.062 24 12.073z"/>
+                        </svg>
+                        <span class="ml-2">Facebook</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+</body>
+</html>
